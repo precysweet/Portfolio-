@@ -1,0 +1,380 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Precious Taiwo Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: full-width chocolate hero (portrait + name), then calm light/dark sections on a single 1100px column.
+   Palette is the user's warm brown + amber, kept from the original PDF. */
+:root {
+  --bg: #FBF7F1;
+  --surface: #FFFFFF;
+  --surface-2: #F3EADD;
+  --fg: #2B1B12;
+  --muted: #6B5648;
+  --line: #E4D6C4;
+  --accent: #8A4B22;
+  --accent-strong: #6E3A18;
+  --amber: #B8741A;
+  --on-accent: #FFFFFF;
+  --hero-bg: #38200F;
+  --hero-fg: #FFF6EA;
+  --hero-muted: #E6D2BC;
+  --hero-amber: #F0B35A;
+  --note-bg: #FFF3DC;
+  --note-line: #E9C27A;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1B120C; --surface: #271A12; --surface-2: #30211650;
+    --fg: #F6EBDD; --muted: #CDB8A3; --line: #46331F;
+    --accent: #F0B35A; --accent-strong: #FFD08A; --amber: #F0B35A; --on-accent: #2B1B12;
+    --hero-bg: #2A170A; --note-bg: #33230F; --note-line: #7A5624;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1B120C; --surface: #271A12; --surface-2: #30211650;
+  --fg: #F6EBDD; --muted: #CDB8A3; --line: #46331F;
+  --accent: #F0B35A; --accent-strong: #FFD08A; --amber: #F0B35A; --on-accent: #2B1B12;
+  --hero-bg: #2A170A; --note-bg: #33230F; --note-line: #7A5624;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 6px; }
+
+.wrap {
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 700px) {
+  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+/* Hero */
+.hero {
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem);
+  padding-bottom: 3rem;
+}
+.hero-grid { display: grid; gap: 2rem; grid-template-columns: 1fr; align-items: center; }
+.portrait {
+  margin: 0;
+  width: min(100%, 340px);
+  justify-self: center;
+}
+.portrait img {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center top;
+  border-radius: 6px; border: 3px solid var(--hero-amber);
+}
+.eyebrow { font-size: 0.95rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hero-amber); }
+.hero h1 { font-size: clamp(2.5rem, 8vw, 4.4rem); font-weight: 800; margin-top: 0.6rem; color: var(--hero-fg); }
+.role { font-size: clamp(1.3rem, 3.4vw, 1.7rem); font-weight: 600; color: var(--hero-muted); margin-top: 0.8rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem 1.1rem; margin-top: 1.2rem; padding: 0; list-style: none; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.08em; text-transform: uppercase; }
+.tags li { color: var(--hero-fg); }
+.tags li + li::before { content: "•"; color: var(--hero-amber); margin-right: 1.1rem; }
+.lead { margin-top: 1.4rem; max-width: 36rem; color: var(--hero-muted); font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
+.btn {
+  display: inline-flex; align-items: center; min-height: 48px; padding: 0.6rem 1.3rem;
+  border-radius: 8px; font-weight: 700; font-size: 1rem; text-decoration: none; font-family: var(--font-body);
+  border: 2px solid var(--hero-amber); cursor: pointer;
+}
+.btn-solid { background: var(--hero-amber); color: #2B1B12; }
+.btn-ghost { background: transparent; color: var(--hero-fg); }
+.btn:hover { filter: brightness(1.08); }
+.where { margin-top: 1.4rem; font-size: 1rem; color: var(--hero-muted); }
+
+@media (min-width: 820px) {
+  .hero { padding-bottom: 4rem; }
+  .hero-grid { grid-template-columns: 340px 1fr; gap: 3.5rem; }
+  .portrait { justify-self: start; }
+}
+
+/* Status strip */
+.status { background: var(--surface-2); border-block: 1px solid var(--line); }
+.status-inner { display: grid; gap: 0.75rem 2rem; padding-block: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.status dt { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.status dd { margin: 0.1rem 0 0; font-weight: 600; }
+.status div { min-width: 0; }
+
+/* Sections */
+section { padding-block: 3.5rem; }
+section + section { border-top: 1px solid var(--line); }
+.sec-head { max-width: 40rem; margin-bottom: 2rem; }
+.sec-head h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); font-weight: 700; }
+.sec-head p { color: var(--muted); margin-top: 0.7rem; }
+.sec-label { display: block; font-size: 0.9rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.6rem; }
+.prose { max-width: 42rem; display: grid; gap: 1.1rem; }
+
+.cards { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.5rem; min-width: 0; }
+.card h3 { font-size: 1.35rem; font-weight: 700; }
+.card .sub { color: var(--muted); font-weight: 600; margin-top: 0.25rem; font-size: 1rem; }
+.card p { margin-top: 0.9rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.1rem 0 0; padding: 0; list-style: none; }
+.chips li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 1rem; font-weight: 600; }
+.paths { margin-top: 2rem; }
+
+.note {
+  margin-top: 1.5rem; background: var(--note-bg); border: 1px solid var(--note-line); border-radius: 10px; padding: 1.1rem 1.3rem; font-size: 1.02rem; max-width: 52rem;
+}
+.note strong { display: block; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.25rem; }
+
+.facts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin: 0 0 2rem; }
+.facts div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; min-width: 0; }
+.facts dt { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0.25rem 0 0; font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; line-height: 1.3; }
+.research-title { font-size: clamp(1.35rem, 3.6vw, 1.9rem); font-weight: 700; max-width: 46rem; margin-bottom: 1rem; }
+.list { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.55rem; }
+.list li::marker { color: var(--amber); }
+.two-col { display: grid; gap: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+.two-col > div { min-width: 0; }
+.two-col h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+/* Contact */
+.contact { background: var(--hero-bg); color: var(--hero-fg); border-top: none; }
+.contact h2 { font-size: clamp(1.9rem, 5vw, 2.7rem); color: var(--hero-fg); }
+.contact .sec-label { color: var(--hero-amber); }
+.contact p { color: var(--hero-muted); }
+.contact-grid { display: grid; gap: 1rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 2rem; }
+.contact-grid div { min-width: 0; }
+.contact-grid dt { font-size: 0.85rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hero-amber); }
+.contact-grid dd { margin: 0.2rem 0 0; font-size: 1.15rem; font-weight: 600; overflow-wrap: anywhere; user-select: all; }
+.contact a { color: var(--hero-fg); }
+.copy { margin-top: 0.5rem; background: transparent; color: var(--hero-fg); border: 1px solid var(--hero-amber); border-radius: 8px; padding: 0.4rem 0.9rem; font: 600 0.95rem var(--font-body); cursor: pointer; min-height: 44px; }
+.thanks { margin-top: 2.5rem; padding-bottom: 0.5rem; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <figure class="portrait">
+      <img src="photo.jpg" width="900" height="1124" alt="Portrait of Precious Osedebamen Taiwo in a white lab coat">
+    </figure>
+    <div>
+      <p class="eyebrow">Professional Portfolio · 2026</p>
+      <h1>Precious Osedebamen Taiwo</h1>
+      <p class="role">Medical Radiography Graduate</p>
+      <ul class="tags">
+        <li>Medical Imaging</li>
+        <li>Healthcare Communication</li>
+        <li>Health Education</li>
+      </ul>
+      <p class="lead">Clinical placement exposure across diagnostic imaging services, with a growing interest in clear, accessible healthcare content.</p>
+      <div class="actions">
+        <a class="btn btn-solid" href="#contact">Get in touch</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/precious-osedebamen-taiwo-b-rad-018b6a299/" target="_blank" rel="noopener">LinkedIn profile</a>
+      </div>
+      <p class="where">Based in Benin City, Edo State, Nigeria</p>
+    </div>
+  </div>
+</header>
+
+<div class="status">
+  <dl class="wrap status-inner">
+    <div><dt>Education</dt><dd>University of Benin, Medical Radiography</dd></div>
+    <div><dt>Programme</dt><dd>Completed</dd></div>
+    <div><dt>Final results</dt><dd>Pending</dd></div>
+    <div><dt>Professional registration</dt><dd>Pending</dd></div>
+  </dl>
+</div>
+
+<main>
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Professional profile</span>
+        <h2>About me</h2>
+      </div>
+      <div class="prose">
+        <p>I am a Medical Radiography graduate of the University of Benin with an interest in medical imaging, patient care and healthcare communication. My clinical placements gave me exposure to a range of diagnostic imaging departments and workflows across two healthcare facilities.</p>
+        <p>Alongside radiography, I enjoy healthcare and medical content writing: creating clear, informative and accessible content that helps people understand health topics. My areas of interest include women's health, child mental health, emotional wellbeing and patient education.</p>
+        <p>I value continuous learning, effective communication, teamwork, careful research and compassionate patient care. I am open to suitable opportunities in medical imaging, radiography, healthcare content writing, medical communications and related healthcare fields.</p>
+      </div>
+      <div class="cards paths">
+        <article class="card">
+          <h3>Medical radiography</h3>
+          <p>Clinical development in diagnostic imaging, patient preparation, radiographic procedures and safe imaging practice.</p>
+        </article>
+        <article class="card">
+          <h3>Healthcare communication</h3>
+          <p>Building the ability to explain health information clearly through educational writing and patient-focused content.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="clinical">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Clinical training</span>
+        <h2>Clinical placement experience</h2>
+        <p>Exposure during radiography training, including supervised practice, selected unassisted examinations, assisting and observation.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>University of Benin Teaching Hospital (UBTH)</h3>
+          <p class="sub">Medical Radiography Clinical Trainee</p>
+          <ul class="chips">
+            <li>General X-ray</li><li>Computed Tomography (CT)</li><li>Special Procedures</li><li>Image Processing</li>
+          </ul>
+          <p>I took part in selected imaging activities, performing some examinations under supervision and some independently, and observing or assisting with others. Exposure also covered patient preparation, radiographic positioning, imaging workflow and image processing.</p>
+        </article>
+        <article class="card">
+          <h3>St. Bridget Diagnostic Centre</h3>
+          <p class="sub">Medical Radiography Clinical Trainee</p>
+          <ul class="chips">
+            <li>General X-ray</li><li>Fluoroscopy</li><li>Ultrasound</li><li>Mammography</li><li>Special Procedures</li><li>Image Processing</li>
+          </ul>
+          <p>I gained exposure to imaging procedures and departmental workflows, patient preparation and positioning, and image processing, through a mix of supervised participation, selected unassisted activities, assisting and observation.</p>
+        </article>
+      </div>
+      <p class="note"><strong>Scope note</strong>The modalities listed reflect clinical exposure during training. They are not a claim of independent proficiency or authorisation to practise. Professional practice is subject to applicable registration, licensing and employer supervision requirements.</p>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Academic research</span>
+        <h2>Undergraduate research project</h2>
+        <p>A project reflecting my interest in women's health, screening awareness and public health education.</p>
+      </div>
+      <h3 class="research-title">Knowledge and Perception Towards Mammography Screening Among Female Traders in Uselu Market, Benin City</h3>
+      <dl class="facts">
+        <div><dt>Research design</dt><dd>Descriptive cross-sectional survey</dd></div>
+        <div><dt>Study population</dt><dd>Adult female traders aged 20 years and above</dd></div>
+        <div><dt>Sample size</dt><dd>134 participants</dd></div>
+      </dl>
+      <p style="max-width:42rem;margin-bottom:1.25rem">The study looked at what female traders in Uselu Market know about mammography screening and how they perceive it.</p>
+      <h3 style="font-size:1.25rem;margin-bottom:0.8rem">What I did and learned</h3>
+      <ul class="list" style="max-width:42rem">
+        <li>Explored knowledge and perceptions relating to mammography screening.</li>
+        <li>Collected data with a structured questionnaire.</li>
+        <li>Gained experience with descriptive cross-sectional survey methods and sample selection.</li>
+        <li>Worked on statistical analysis and interpretation of findings.</li>
+        <li>Developed an understanding of the barriers and awareness issues around breast screening.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="interests">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Professional interests</span>
+        <h2>Healthcare communication and writing</h2>
+        <p>Areas I want to grow through learning, writing samples, collaboration and suitable entry-level opportunities.</p>
+      </div>
+      <div class="prose" style="margin-bottom:2rem">
+        <p>I want to create accurate, reader-friendly health content that explains medical and healthcare topics in accessible language. My particular interests are medical imaging education, women's health, child mental health, emotional wellbeing and patient education.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <h3>Topics of interest</h3>
+          <ul class="chips" style="margin-top:0">
+            <li>Medical imaging explained</li><li>Women's health and screening</li><li>Patient communication and education</li><li>Child wellbeing and mental health</li><li>Radiation safety awareness</li><li>Healthcare research explained simply</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Skills and knowledge areas</h3>
+          <ul class="list">
+            <li>General radiography and radiographic positioning</li>
+            <li>Clinical exposure to CT, fluoroscopy, ultrasound, mammography and special procedures</li>
+            <li>Image processing</li>
+            <li>Patient preparation and communication</li>
+            <li>Radiation protection principles</li>
+            <li>Healthcare research and questionnaire-based data collection</li>
+            <li>Health education and written communication</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note"><strong>Transparency</strong>This portfolio separates clinical exposure and academic knowledge from verified professional certifications, independent modality proficiency and published writing. No articles or formal publications are claimed.</p>
+    </div>
+  </section>
+
+  <section id="opportunities">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-label">Opportunities</span>
+        <h2>What I am looking for</h2>
+        <p>Open to suitable entry-level roles, supervised clinical development and healthcare communication projects.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><h3>Medical imaging</h3><p>Radiography and medical imaging internships or supervised graduate opportunities.</p></article>
+        <article class="card"><h3>Content writing</h3><p>Entry-level healthcare and medical content writing.</p></article>
+        <article class="card"><h3>Health education</h3><p>Patient communication and medical communications support.</p></article>
+        <article class="card"><h3>Research support</h3><p>Healthcare research and project assistant roles.</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="sec-label">Connect</span>
+    <h2>Let's talk</h2>
+    <p style="margin-top:0.7rem;max-width:38rem">If you have an opening or a project that fits, I would be glad to hear from you.</p>
+    <dl class="contact-grid">
+      <div>
+        <dt>Email</dt>
+        <dd id="email">taiprecy08038@gmail.com</dd>
+        <button class="copy" type="button" id="copy-email">Copy email</button>
+      </div>
+      <div>
+        <dt>Phone</dt>
+        <dd>07087883500</dd>
+      </div>
+      <div>
+        <dt>LinkedIn</dt>
+        <dd><a href="https://www.linkedin.com/in/precious-osedebamen-taiwo-b-rad-018b6a299/" target="_blank" rel="noopener">View my profile</a></dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Benin City, Edo State, Nigeria</dd>
+      </div>
+    </dl>
+    <p class="thanks">Thank you for taking the time to review my portfolio.</p>
+  </div>
+</section>
+
+<script>
+(function () {
+  var btn = document.getElementById("copy-email");
+  var el = document.getElementById("email");
+  btn.addEventListener("click", function () {
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy email"; }, 2000); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selected, now copy";
+    };
+    try {
+      navigator.clipboard.writeText(el.textContent.trim()).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+})();
+</script>
+
+</body></html>
